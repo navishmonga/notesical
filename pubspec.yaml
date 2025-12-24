@@ -33,6 +33,9 @@ dependencies:
   cupertino_icons: ^1.0.8
   sqflite: ^2.3.0
   path: ^1.8.3
+  sidebarx: ^0.16.0
+  flutter_quill: ^11.5.0
+  dart_quill_delta: ^10.8.3
 
 dev_dependencies:
   flutter_test:

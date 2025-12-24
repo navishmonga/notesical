@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:notesical/screens/app_shell.dart';
 import '../models/note.dart';
 import '../database/database_helper.dart';
 
@@ -46,12 +47,11 @@ class _NoteEditorScreenState extends State<NoteEditorScreen> {
     final now = DateTime.now();
 
     if (widget.note != null) {
-      final updatedNote = Note(
-        id: widget.note!.id,
+      final updatedNote = widget.note!.copyWith(
         type: 'text',
         title: title,
         content: content,
-        createdAt: widget.note!.createdAt,
+        contentDelta: null,
         updatedAt: now,
       );
       await _dbHelper.updateNote(updatedNote);
@@ -60,6 +60,7 @@ class _NoteEditorScreenState extends State<NoteEditorScreen> {
         type: 'text',
         title: title,
         content: content,
+        contentDelta: null,
         createdAt: now,
         updatedAt: now,
       );
@@ -73,14 +74,9 @@ class _NoteEditorScreenState extends State<NoteEditorScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
-        title: const Text('Note'),
-        backgroundColor: Colors.white,
-        foregroundColor: Colors.black,
-        elevation: 0,
-      ),
-      body: Column(
+    return AppShell(
+      appBarText: 'Note Editor',
+      child: Column(
         children: [
           Expanded(
             child: Padding(
@@ -134,4 +130,3 @@ class _NoteEditorScreenState extends State<NoteEditorScreen> {
     );
   }
 }
-
