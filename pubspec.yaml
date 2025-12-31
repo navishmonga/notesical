@@ -36,6 +36,8 @@ dependencies:
   sidebarx: ^0.16.0
   flutter_quill: ^11.5.0
   dart_quill_delta: ^10.8.3
+  flutter_bloc: ^8.1.6
+  equatable: ^2.0.5
 
 dev_dependencies:
   flutter_test:

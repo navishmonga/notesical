@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:notesical/screens/app_shell.dart';
 import '../models/note.dart';
-import '../database/database_helper.dart';
+import '../bloc/note_bloc.dart';
+import '../bloc/note_event.dart';
 
 class NoteEditorScreen extends StatefulWidget {
   final Note? note;
@@ -13,7 +15,6 @@ class NoteEditorScreen extends StatefulWidget {
 }
 
 class _NoteEditorScreenState extends State<NoteEditorScreen> {
-  final DatabaseHelper _dbHelper = DatabaseHelper.instance;
   final TextEditingController _titleController = TextEditingController();
   final TextEditingController _contentController = TextEditingController();
 
@@ -54,7 +55,7 @@ class _NoteEditorScreenState extends State<NoteEditorScreen> {
         contentDelta: null,
         updatedAt: now,
       );
-      await _dbHelper.updateNote(updatedNote);
+      context.read<NoteBloc>().add(UpdateNote(updatedNote));
     } else {
       final newNote = Note(
         type: 'text',
@@ -64,7 +65,7 @@ class _NoteEditorScreenState extends State<NoteEditorScreen> {
         createdAt: now,
         updatedAt: now,
       );
-      await _dbHelper.insertNote(newNote);
+      context.read<NoteBloc>().add(AddNote(newNote));
     }
 
     if (mounted && context.mounted) {
